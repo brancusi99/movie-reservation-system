@@ -40,7 +40,7 @@ public class SecurityConfig {
                         .requestMatchers("/", "/error", "/css/**", "/js/**").permitAll()
                         .requestMatchers("/auth/login", "/auth/register", "/auth/welcome").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/auth/mainpage", "/reserveticket/**", "/profile").authenticated()
+                        .requestMatchers("/auth/mainpage", "/reserveticket/**", "/profile", "/profile/delete/**").authenticated()
 
                         // 2. Role-based paths
                         .requestMatchers("/auth/user/**").hasRole("USER")

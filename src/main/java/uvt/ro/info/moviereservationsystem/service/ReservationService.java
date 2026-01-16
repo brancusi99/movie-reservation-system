@@ -55,4 +55,8 @@ public class ReservationService {
         return reservationrepository.findByUserEmail(email);
     }
 
+    public void deleteReservation(Long id) {
+        reservationrepository.deleteById(id);
+    }
+
 }

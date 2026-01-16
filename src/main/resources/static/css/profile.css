@@ -27,3 +27,18 @@
 .res-table tr:hover {
     background-color: #f9f9f9;
 }
+
+.btn-cancel {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-cancel:hover {
+    background-color: #cc0000;
+}

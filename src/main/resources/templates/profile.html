@@ -22,14 +22,21 @@
             <th>Date & Time</th>
             <th>Seats</th>
             <th>Total Price</th>
-        </tr>
+            <th>Action</th> </tr>
         </thead>
         <tbody>
         <tr th:each="res : ${reservations}">
             <td th:text="${res.movie.title}">Movie</td>
             <td th:text="${#temporals.format(res.reservationTime, 'dd MMM yyyy HH:mm')}">Date</td>
             <td th:text="${res.numberOfSeats}">0</td>
-            <td th:text="${res.numberOfSeats * res.movie.ticketPrice} + ' $'"></td>        </tr>
+            <td th:text="${res.numberOfSeats * res.movie.ticketPrice} + ' $'">0.00</td>
+            <td>
+                <form th:action="@{/profile/delete/{id}(id=${res.id})}" method="post"
+                      onsubmit="return confirm('Are you sure you want to cancel this reservation?')">
+                    <button type="submit" class="btn-cancel">Cancel</button>
+                </form>
+            </td>
+        </tr>
         </tbody>
     </table>
 </div>
