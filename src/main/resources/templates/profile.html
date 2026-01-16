@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Profile | MovieResSys</title>
+    <link rel="stylesheet" href="/css/mainpage.css">
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">MovieRes<span>Sys</span></div>
+    <div class="nav-links">
+        <a th:href="@{/auth/mainpage}" class="btn-logout">Home</a>
+    </div>
+</nav>
+
+<div class="profile-container">
+    <h1>Your Reservations</h1>
+    <table class="res-table">
+        <thead>
+        <tr>
+            <th>Movie</th>
+            <th>Date & Time</th>
+            <th>Seats</th>
+            <th>Total Price</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="res : ${reservations}">
+            <td th:text="${res.movie.title}">Movie</td>
+            <td th:text="${#temporals.format(res.reservationTime, 'dd MMM yyyy HH:mm')}">Date</td>
+            <td th:text="${res.numberOfSeats}">0</td>
+            <td th:text="${res.numberOfSeats * res.movie.ticketPrice} + ' $'"></td>        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

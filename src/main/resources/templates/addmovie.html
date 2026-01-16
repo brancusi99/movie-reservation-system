@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Add New Movie</title>
+    <link rel="stylesheet" href="/css/mainpage.css"> <style>
+    .form-container {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 500px;
+        margin: 50px auto;
+    }
+    .form-group { margin-bottom: 20px; text-align: left; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #1a1a2e; }
+    .form-group input, .form-group textarea {
+        width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;
+    }
+    .submit-btn {
+        background-color: #e94560; color: white; border: none; padding: 12px;
+        width: 100%; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: bold;
+    }
+    .submit-btn:hover { background-color: #cf3a54; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">MovieRes<span>Sys</span></div>
+    <div class="nav-links">
+        <a th:href="@{/auth/mainpage}" class="btn-logout">Back to Main</a>
+    </div>
+</nav>
+
+<div class="form-container">
+    <h2>Add New Movie</h2>
+    <form th:action="@{/admin/addmovie}" th:object="${movie}" method="post">
+        <div class="form-group">
+            <label>Movie Title</label>
+            <input type="text" th:field="*{title}" placeholder="e.g. Inception" required />
+        </div>
+        <div class="form-group">
+            <label>Genre</label>
+            <input type="text" th:field="*{genre}" placeholder="e.g. Sci-Fi" required />
+        </div>
+        <div class="form-group">
+            <label>Duration (minutes)</label>
+            <input type="number" step="0.1" th:field="*{duration}" required />
+        </div>
+        <div class="form-group">
+            <label>Rating (1-10)</label>
+            <input type="number" step="0.1" th:field="*{rating}" required />
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea th:field="*{description}" rows="4" placeholder="Brief summary..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label>Ticket Price ($)</label>
+            <input type="number" step="0.01" th:field="*{ticketPrice}" placeholder="e.g. 15.00" required />
+        </div>
+        <button type="submit" class="submit-btn">Save Movie</button>
+    </form>
+</div>
+</body>
+</html>

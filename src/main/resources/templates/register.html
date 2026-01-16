@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/register.css">
+    <title>Register - Join Us</title>
+</head>
+<body>
+<div class="reg-container">
+    <div class="header">
+        <h2>Join the Community</h2>
+        <p>Start your journey with us today.</p>
+    </div>
+    <form th:action="@{/auth/register}" th:object="${user}" method="post">
+        <div class="input-group">
+            <label>First Name</label>
+            <input type="text" th:field="*{firstName}" required>
+        </div>
+        <div class="input-group">
+            <label>Last Name</label>
+            <input type="text" th:field="*{lastName}" required>
+        </div>
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" required>
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" th:field="*{password}" required>
+        </div>
+        <button type="submit" class="btn">Register</button>
+    </form>
+    <a href="login.html" class="back-link">Already a member? Log in</a>
+</div>
+</body>
+</html>

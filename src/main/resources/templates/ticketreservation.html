@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserve Ticket | MovieResSys</title>
+    <link rel="stylesheet" href="/css/mainpage.css">
+    <link rel="stylesheet" href="/css/ticketreservation.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">MovieRes<span>Sys</span></div>
+    <div class="nav-links">
+        <a th:href="@{/auth/mainpage}" class="btn-logout">Cancel</a>
+    </div>
+</nav>
+
+<div class="reservation-container">
+    <div class="movie-info-summary">
+        <h2 th:text="${movie.title}">Movie Title</h2>
+        <p><strong th:text="${movie.genre}">Genre</strong> | <span th:text="${movie.duration}">0</span> min</p>
+        <p class="rating-badge">★ <span th:text="${movie.rating}">0.0</span>/10</p>
+    </div>
+
+    <div class="booking-card">
+        <h3>Complete Your Booking</h3>
+        <form th:action="@{/reserveticket}" th:object="${reservation}" method="post">
+            <input type="hidden" th:field="*{movie_id}" />
+
+            <input type="hidden" id="basePrice" th:value="${movie.ticketPrice}" />
+
+            <div class="form-group">
+                <label for="seats">Number of Seats</label>
+                <input type="number" id="seats" th:field="*{numberOfSeats}"
+                       min="1" max="10" value="1" required />
+                <small>Maximum 10 tickets per booking.</small>
+            </div>
+
+            <div class="price-estimate">
+                <span>Total Price:</span>
+                <strong id="total-display" th:text="${movie.ticketPrice} + ' $'">15.00 $</strong>
+            </div>
+
+            <button type="submit" class="confirm-btn">Confirm Reservation</button>
+        </form>
+    </div>
+
+    <script>
+        const seatInput = document.getElementById('seats');
+        const display = document.getElementById('total-display');
+        const basePrice = parseFloat(document.getElementById('basePrice').value);
+
+        seatInput.addEventListener('input', () => {
+            const seats = parseInt(seatInput.value) || 0;
+            const total = (seats * basePrice).toFixed(2);
+            display.innerText = total + ' $';
+        });
+    </script>
+</div>
+</body>
+</html>

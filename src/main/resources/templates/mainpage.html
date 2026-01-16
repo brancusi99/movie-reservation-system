@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie System | Main Page</title>
+    <link rel="stylesheet" href="/css/mainpage.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">MovieRes<span>Sys</span></div>
+    <div class="nav-links">
+        <a th:href="@{/profile}" class="btn-profile">My Profile</a>
+        <a th:href="@{/admin/addmovie}"
+           sec:authorize="hasRole('ADMIN')"
+           class="btn-admin">Add Movie</a>
+
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="btn-logout">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main class="content">
+    <h1>Welcome, <span sec:authentication="name">User</span>!</h1>
+    <p>You are logged in as: <span sec:authentication="principal.authorities">Role</span></p>
+
+    <div class="movie-grid">
+        <div class="card" th:each="movie : ${movies}">
+            <h2 th:text="${movie.title}">Movie Title</h2>
+            <p><strong>Genre:</strong> <span th:text="${movie.genre}">Genre</span></p>
+            <p><strong>Rating:</strong> <span th:text="${movie.rating}">0.0</span>/10</p>
+            <p><strong>Duration:</strong> <span th:text="${movie.duration}">0</span> min</p>
+            <p class="description" th:text="${movie.description}">Description text...</p>
+
+            <a th:href="@{/reserveticket/{id}(id=${movie.id})}" class="btn-admin" style="margin-top: 15px; display: inline-block;">
+                Reserve Ticket
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

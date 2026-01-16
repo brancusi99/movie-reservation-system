@@ -1,0 +1,86 @@
+.reservation-container {
+    max-width: 800px;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.movie-info-summary {
+    background: #1a1a2e;
+    color: white;
+    padding: 40px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rating-badge {
+    background: #e94560;
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-top: 15px;
+    font-weight: bold;
+    width: fit-content;
+}
+
+.booking-card {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin: 25px 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 5px;
+    font-size: 1.1rem;
+}
+
+.price-estimate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.confirm-btn {
+    width: 100%;
+    background: #0f3460;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.confirm-btn:hover {
+    background: #16213e;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .reservation-container {
+        grid-template-columns: 1fr;
+    }
+}
